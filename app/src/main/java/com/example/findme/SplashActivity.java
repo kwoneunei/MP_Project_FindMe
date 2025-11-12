@@ -14,15 +14,21 @@ public class SplashActivity extends AppCompatActivity {
         setContentView(R.layout.activity_splash);
 
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            // 세션에 로그인 이메일이 있으면 바로 메인으로
             SessionManager sm = new SessionManager(this);
+
+            Intent intent;
             if (sm.getLoggedInEmail() != null) {
-                startActivity(new Intent(this, MainActivity.class));
+                intent = new Intent(this, MainActivity.class);
             } else {
-                startActivity(new Intent(this, AuthActivity.class));
+                intent = new Intent(this, AuthActivity.class);
             }
+
+            startActivity(intent);
+
+            overridePendingTransition(R.anim.fade_in, R.anim.fade_out);
+
             finish();
-        }, 3000);
+        }, 3000); // 3초 대기
     }
 }
 
